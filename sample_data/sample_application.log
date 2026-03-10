@@ -1,0 +1,49 @@
+2026-03-10 08:00:01 INFO  [main] Application starting up on port 8080
+2026-03-10 08:00:02 INFO  [main] Loading configuration from /etc/app/config.yaml
+2026-03-10 08:00:02 INFO  [db] Connecting to PostgreSQL at db-primary.internal:5432
+2026-03-10 08:00:03 INFO  [db] Connection pool initialized (min=5, max=20)
+2026-03-10 08:00:03 INFO  [cache] Redis connection established at cache.internal:6379
+2026-03-10 08:00:04 INFO  [http] Health check endpoint registered at /healthz
+2026-03-10 08:00:04 INFO  [main] Application ready — accepting requests
+2026-03-10 08:15:22 INFO  [http] GET /api/v1/users 200 12ms
+2026-03-10 08:15:45 INFO  [http] POST /api/v1/orders 201 45ms
+2026-03-10 08:16:01 WARN  [cache] Cache miss ratio exceeded 40% threshold (current: 43.2%)
+2026-03-10 08:16:10 INFO  [http] GET /api/v1/products 200 8ms
+2026-03-10 08:30:00 INFO  [scheduler] Running scheduled job: cleanup_expired_sessions
+2026-03-10 08:30:01 INFO  [scheduler] Removed 142 expired sessions
+2026-03-10 08:45:12 WARN  [db] Slow query detected: SELECT * FROM orders WHERE ... (took 2340ms)
+2026-03-10 08:45:13 INFO  [db] Query plan analysis: missing index on orders.customer_id
+2026-03-10 09:00:00 INFO  [metrics] System metrics: cpu=34%, mem=62%, disk=71%
+2026-03-10 09:01:22 ERROR [http] POST /api/v1/payments 500 Internal Server Error
+2026-03-10 09:01:22 ERROR [payments] Payment processing failed: timeout connecting to payment gateway
+2026-03-10 09:01:22 ERROR [payments] Traceback: ConnectionTimeout at gateway.process_payment()
+2026-03-10 09:01:23 INFO  [http] Retry queued for payment txn_abc123
+2026-03-10 09:05:00 INFO  [http] GET /api/v1/users/profile 200 15ms
+2026-03-10 09:10:30 WARN  [security] Rate limit approaching for IP 203.0.113.42 (85/100 req/min)
+2026-03-10 09:12:00 INFO  [http] GET /api/v1/dashboard 200 22ms
+2026-03-10 09:15:00 CRITICAL [db] Connection pool exhausted — all 20 connections in use
+2026-03-10 09:15:01 ERROR [db] Failed to acquire connection within 5000ms timeout
+2026-03-10 09:15:01 ERROR [http] GET /api/v1/reports 503 Service Unavailable
+2026-03-10 09:15:05 WARN  [db] Connection pool recovering — 3 connections released
+2026-03-10 09:15:10 INFO  [db] Connection pool healthy again (12/20 in use)
+2026-03-10 09:30:00 INFO  [scheduler] Running scheduled job: generate_daily_report
+2026-03-10 09:30:15 INFO  [reports] Daily report generated: 1,247 orders, $89,432 revenue
+2026-03-10 09:45:00 INFO  [metrics] System metrics: cpu=28%, mem=65%, disk=71%
+2026-03-10 10:00:00 WARN  [security] Failed login attempt for user admin@company.com from 198.51.100.7
+2026-03-10 10:00:05 WARN  [security] Failed login attempt for user admin@company.com from 198.51.100.7
+2026-03-10 10:00:10 WARN  [security] Failed login attempt for user admin@company.com from 198.51.100.7
+2026-03-10 10:00:11 CRITICAL [security] Account locked: admin@company.com — 3 consecutive failed attempts
+2026-03-10 10:00:11 INFO  [security] Alert sent to security team: suspicious login activity
+2026-03-10 10:15:00 INFO  [http] GET /api/v1/inventory 200 18ms
+2026-03-10 10:30:00 INFO  [metrics] System metrics: cpu=22%, mem=58%, disk=72%
+2026-03-10 10:45:22 ERROR [http] POST /api/v1/upload 413 Request Entity Too Large
+2026-03-10 10:45:22 WARN  [http] Upload rejected: file size 52MB exceeds 25MB limit
+2026-03-10 11:00:00 INFO  [scheduler] Running scheduled job: sync_inventory
+2026-03-10 11:00:30 INFO  [inventory] Synced 3,421 items with warehouse API
+2026-03-10 11:15:00 INFO  [metrics] System metrics: cpu=31%, mem=60%, disk=72%
+2026-03-10 11:30:00 FATAL [main] Unhandled exception in request handler
+2026-03-10 11:30:00 FATAL [main] java.lang.OutOfMemoryError: Java heap space
+2026-03-10 11:30:01 INFO  [main] Initiating graceful shutdown...
+2026-03-10 11:30:02 INFO  [db] Closing connection pool
+2026-03-10 11:30:02 INFO  [cache] Closing Redis connection
+2026-03-10 11:30:03 INFO  [main] Application stopped
