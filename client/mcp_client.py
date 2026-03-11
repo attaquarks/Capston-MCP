@@ -70,7 +70,7 @@ async def run_client() -> None:
 
             # Initialize the MCP session (handshake)
             await session.initialize()
-            print("  ✓ Connection established and session initialized.\n")
+            print("  OK Connection established and session initialized.\n")
 
             # ── Step 2: Tool Discovery ───────────────────────────────────
             print("[STEP 2] Discovering tools from the MCP server...")
@@ -78,7 +78,7 @@ async def run_client() -> None:
             tools_response = await session.list_tools()
             discovered_tools = tools_response.tools
 
-            print(f"  ✓ Discovered {len(discovered_tools)} tool(s):\n")
+            print(f"  OK Discovered {len(discovered_tools)} tool(s):\n")
             tool_registry: dict[str, dict] = {}
             for tool in discovered_tools:
                 tool_registry[tool.name] = {
