@@ -1,7 +1,4 @@
-# DevOps Health Monitor — MCP Capstone Project
-
-**Author:** Atta Ur Rehman  
-**Course:** AI407L — Spring 2026  
+# DevOps Health Monitor — MCP Project
 
 A production-ready **Model Context Protocol (MCP)** implementation that exposes
 real-time DevOps monitoring tools through a standardized, protocol-driven
